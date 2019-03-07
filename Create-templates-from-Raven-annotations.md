@@ -47,6 +47,7 @@ Create an `.ini` file where:
 
 For example:
 ```
+$ cat raven-templates.ini
 [general]
 db_name = templates-from-raven
 data_dir = ~/Recordings/
@@ -56,5 +57,5 @@ train_file = template_files.csv
 Now run the following:
 
 ```
-python raven_selections_to_template_db.py
+python raven_selections_to_template_db.py -i raven-templates.ini
 ```
