@@ -1,6 +1,4 @@
-# Create templates from Raven annotations
-
-OpenSoundscape can collect templates specified from a Raven selections file. 
+OpenSoundscape can extract templates from an audio file using Raven selection tables. 
 
 ## Annotate & organize templates
 
@@ -57,5 +55,5 @@ train_file = template_files.csv
 Now run the following:
 
 ```
-python raven_selections_to_template_db.py -i raven-templates.ini
+python opso_raven_selections_to_template_db -i raven-templates.ini
 ```
