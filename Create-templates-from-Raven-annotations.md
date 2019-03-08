@@ -55,5 +55,5 @@ train_file = template_files.csv
 Now run the following:
 
 ```
-python opso_raven_selections_to_template_db -i raven-templates.ini
+opso_raven_selections_to_template_db -i raven-templates.ini
 ```
