@@ -48,7 +48,7 @@ For example:
 $ cat raven-templates.ini
 [general]
 db_name = templates-from-raven
-data_dir = ~/Recordings/
+data_dir = ~/Recordings
 train_file = template_files.csv
 ```
 
@@ -56,4 +56,38 @@ Now run the following:
 
 ```
 opso_raven_selections_to_template_db -i raven-templates.ini
+```
+
+This will output a file, `template_pool.csv`, in your current directory. The path to this file must be specified in the `.ini` file when the template_pool is used for template sliding. 
+
+## Use templates 
+
+To use the templates from this pool, specify `template_pool = template_pool.csv` (from the above step) and the Mongo database name `template_pool = my_database_name`.
+
+For instance, to train a template-matching model using a pre-created template pool: 
+
+`.ini` file:
+
+```
+
+$ cat identify-warblers.ini
+[general]
+db_name = warbler-template-match
+data_dir = ~/Recordings
+train_file = warblers_train.csv
+predict_file = warblers_predict.csv
+
+[model_fit]
+algo = template_matching
+template_pool = template_pool.csv
+template_pool_db = templates-from-raven
+```
+
+Commands:
+
+```
+opensoundscape init -i identify-warblers.ini
+opensoundscape spect_gen -i identify-warblers.ini > warbler-spectgen-results.csv
+opensoundscape model_fit -i identify-warblers.ini > warbler-modelfit-results.csv
+opensoundscape predict -i identify-warblers.ini > warbler-predict-results.csv
 ```
