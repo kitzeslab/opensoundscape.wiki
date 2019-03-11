@@ -50,6 +50,8 @@ $ cat raven-templates.ini
 db_name = templates-from-raven
 data_dir = ~/Recordings
 train_file = template_files.csv
+
+[spect
 ```
 
 Now run the following:
